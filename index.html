@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aria Bianco Stones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #ffffff;
+      --muted: #c0c0c0;
+      --muted-alt: #888888;
+      --card-bg: rgba(10, 10, 10, 0.75);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      --accent: rgba(192, 192, 192, 0.35);
+      --placeholder-bg: #111111;
+      --placeholder-border: #333333;
+      --placeholder-text: #929292;
+    }
+    body.light {
+      --bg: #ffffff;
+      --fg: #000000;
+      --muted: #333333;
+      --muted-alt: #666666;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(0, 0, 0, 0.12);
+      --shadow: 0 20px 40px rgba(22, 22, 22, 0.18);
+      --accent: rgba(40, 40, 40, 0.18);
+      --placeholder-bg: #f0f0f0;
+      --placeholder-border: #dddddd;
+      --placeholder-text: #777777;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      scroll-behavior: smooth;
+    }
+    body {
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.02em;
+    }
+    p {
+      color: var(--muted-alt);
+      line-height: 1.7;
+      font-size: 0.97rem;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    header.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(0, 0, 0, 0.7);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.6s ease, border-color 0.6s ease;
+    }
+    body.light header.sticky-nav {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+    }
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+    }
+    nav ul {
+      display: flex;
+      gap: 1.6rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    nav a {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 0.4rem;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(120deg, rgba(255,255,255,0.9), rgba(192,192,192,0.4));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+    }
+    body.light nav a::after {
+      background: linear-gradient(120deg, rgba(0,0,0,0.85), rgba(70,70,70,0.4));
+    }
+    nav a.active::after, nav a:hover::after, nav a:focus::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .theme-toggle {
+      width: 48px;
+      height: 24px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(0,0,0,0.35));
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.6s ease, background 0.6s ease;
+    }
+    body.light .theme-toggle {
+      border-color: rgba(0,0,0,0.18);
+      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(204,204,204,0.6));
+    }
+    .toggle-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.95), rgba(160,160,160,0.45));
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .toggle-thumb svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: var(--bg);
+      stroke-width: 1.5;
+    }
+    body.light .toggle-thumb {
+      transform: translateX(24px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+    main {
+      overflow-x: hidden;
+    }
+    section {
+      padding: 6rem min(10vw, 10rem);
+      position: relative;
+    }
+    section h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-bottom: 2.6rem;
+    }
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 7rem;
+      padding-bottom: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 42%), radial-gradient(circle at bottom right, rgba(255,255,255,0.08), transparent 45%), repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 18px, transparent 18px 36px);
+      opacity: 0.8;
+      mix-blend-mode: screen;
+      z-index: 0;
+      transition: opacity 0.6s ease;
+    }
+    body.light .hero-texture {
+      background: radial-gradient(circle at top left, rgba(0,0,0,0.06), transparent 45%), radial-gradient(circle at bottom right, rgba(0,0,0,0.05), transparent 48%), repeating-linear-gradient(135deg, rgba(0,0,0,0.03) 0 16px, transparent 16px 32px);
+    }
+    .hero-content {
+      max-width: 680px;
+      z-index: 1;
+    }
+    .hero-kicker {
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      margin: 1.3rem 0 1.8rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 560px;
+    }
+    .cta-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 2.6rem;
+    }
+    .btn-primary {
+      padding: 0.9rem 2.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: linear-gradient(125deg, rgba(255,255,255,0.18), rgba(192,192,192,0.08));
+      color: var(--fg);
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: transform 0.45s ease, box-shadow 0.45s ease, background 0.45s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 20px 40px rgba(0,0,0,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 160%;
+      height: 200%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: translateX(-120%) rotate(12deg);
+      transition: transform 0.8s ease;
+    }
+    .btn-primary:hover::before {
+      transform: translateX(60%) rotate(12deg);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 20px 50px rgba(0,0,0,0.45);
+    }
+    body.light .btn-primary {
+      border-color: rgba(0,0,0,0.2);
+      background: linear-gradient(125deg, rgba(255,255,255,0.95), rgba(210,210,210,0.5));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 14px 30px rgba(0,0,0,0.12);
+    }
+    .hero-visual {
+      align-self: flex-end;
+      width: min(480px, 60vw);
+      aspect-ratio: 3 / 4;
+      border-radius: 26px;
+      border: 1px solid var(--card-border);
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(0,0,0,0.55)), repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 16px, rgba(0,0,0,0.05) 16px 32px);
+      display: grid;
+      place-items: center;
+      color: var(--placeholder-text);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+      z-index: 1;
+    }
+    body.light .hero-visual {
+      background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(210,210,210,0.3)), repeating-linear-gradient(135deg, rgba(0,0,0,0.04) 0 16px, rgba(255,255,255,0.04) 16px 32px);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.12);
+    }
+    .hero-visual::after {
+      content: 'Hero Image Placeholder';
+      position: absolute;
+      letter-spacing: 0.24em;
+      color: var(--placeholder-text);
+    }
+    .section-intro {
+      max-width: 540px;
+      margin-bottom: 3.4rem;
+    }
+    .catalog-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    .catalog-track {
+      display: flex;
+      gap: 2.2rem;
+      transform: translateX(0);
+    }
+    .catalog-item {
+      min-width: clamp(260px, 24vw, 320px);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 1.8rem;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .catalog-item .placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 20px;
+      border: 1px solid var(--placeholder-border);
+      background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.06) 0 12px, rgba(0,0,0,0.06) 12px 24px), var(--placeholder-bg);
+      display: grid;
+      place-items: center;
+      color: var(--placeholder-text);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .catalog-item h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .catalog-controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 2rem;
+      gap: 1rem;
+    }
+    .catalog-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(150deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02));
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      color: var(--fg);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 12px 30px rgba(0,0,0,0.35);
+    }
+    body.light .catalog-arrow {
+      border-color: rgba(0,0,0,0.2);
+      background: linear-gradient(150deg, rgba(255,255,255,0.9), rgba(210,210,210,0.4));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 12px 25px rgba(0,0,0,0.16);
+    }
+    .catalog-arrow:hover {
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 12px 40px rgba(0,0,0,0.45);
+    }
+    .indicators {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .indicator {
+      width: 40px;
+      height: 2px;
+      background: rgba(255,255,255,0.2);
+      transition: background 0.4s ease;
+    }
+    body.light .indicator {
+      background: rgba(0,0,0,0.16);
+    }
+    .indicator.active {
+      background: linear-gradient(120deg, rgba(255,255,255,0.9), rgba(150,150,150,0.5));
+    }
+    body.light .indicator.active {
+      background: linear-gradient(120deg, rgba(0,0,0,0.9), rgba(110,110,110,0.5));
+    }
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+    .adv-card {
+      border-radius: 26px;
+      padding: 2.4rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .adv-card svg {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 1.4rem;
+      stroke: var(--muted);
+    }
+    .adv-card h3 {
+      margin: 0 0 1rem;
+      font-size: 1.1rem;
+    }
+    .adv-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, transparent, rgba(255,255,255,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .adv-card:hover::after {
+      opacity: 1;
+    }
+    .testimonials {
+      display: grid;
+      gap: 2rem;
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .testimonial-card {
+      border-radius: 24px;
+      padding: 2.2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '“';
+      position: absolute;
+      top: 1rem;
+      right: 1.6rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: rgba(255,255,255,0.1);
+    }
+    body.light .testimonial-card::before {
+      color: rgba(0,0,0,0.1);
+    }
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--placeholder-border);
+      background: var(--placeholder-bg);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      color: var(--placeholder-text);
+    }
+    .lead-form {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 3rem;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+    .form-grid textarea {
+      grid-column: span 2;
+      min-height: 160px;
+      resize: vertical;
+    }
+    label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      display: block;
+      margin-bottom: 0.6rem;
+      color: var(--muted);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: rgba(0,0,0,0.18);
+      color: var(--fg);
+      font-size: 0.95rem;
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+    body.light input, body.light select, body.light textarea {
+      background: rgba(255,255,255,0.82);
+      color: var(--fg);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: rgba(255,255,255,0.5);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.2);
+    }
+    body.light input:focus, body.light select:focus, body.light textarea:focus {
+      border-color: rgba(0,0,0,0.35);
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.12);
+    }
+    .submit-btn {
+      margin-top: 2.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.95rem 2.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: linear-gradient(140deg, rgba(255,255,255,0.2), rgba(150,150,150,0.05));
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: var(--fg);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .submit-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 16px 45px rgba(0,0,0,0.4);
+    }
+    .submit-btn:hover::after {
+      opacity: 1;
+    }
+    body.light .submit-btn {
+      border-color: rgba(0,0,0,0.22);
+      background: linear-gradient(140deg, rgba(255,255,255,0.95), rgba(210,210,210,0.42));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 14px 28px rgba(0,0,0,0.12);
+    }
+    footer {
+      padding: 4rem 10vw;
+      color: var(--muted-alt);
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    body.light footer {
+      border-color: rgba(0,0,0,0.08);
+    }
+    .parallax-float {
+      position: absolute;
+      inset: 20% auto auto 65%;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), rgba(128,128,128,0.2));
+      opacity: 0.25;
+      mix-blend-mode: screen;
+      filter: blur(0.3px);
+    }
+    @media (max-width: 1024px) {
+      .nav-inner {
+        padding: 1rem 1.5rem;
+      }
+      nav ul {
+        gap: 1rem;
+      }
+      .hero {
+        padding: 7rem 1.5rem 4rem;
+      }
+      .hero-visual {
+        width: min(420px, 70vw);
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-inner {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      section {
+        padding: 4.5rem 1.5rem;
+      }
+      .hero {
+        padding-top: 8rem;
+        gap: 3rem;
+      }
+      .hero-visual {
+        align-self: center;
+      }
+      .catalog-track {
+        gap: 1.4rem;
+      }
+      .catalog-item {
+        min-width: clamp(240px, 70vw, 288px);
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid textarea {
+        grid-column: span 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-nav">
+    <div class="nav-inner">
+      <div class="brand">Aria Bianco</div>
+      <nav>
+        <ul>
+          <li><a class="nav-link active" href="#hero">Home</a></li>
+          <li><a class="nav-link" href="#catalog">Collection</a></li>
+          <li><a class="nav-link" href="#advantages">Expertise</a></li>
+          <li><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="toggle-thumb" id="toggleThumb">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path id="toggleIcon" d="M12 5.5a6.5 6.5 0 1 0 6.5 6.5A6.5 6.5 0 0 0 12 5.5z"></path>
+            </svg>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-texture" aria-hidden="true"></div>
+      <div class="parallax-float" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="hero-kicker">White Stone Atelier</span>
+        <h1>Timeless Elegance, Carved in White Stone</h1>
+        <p>We source, sculpt, and deliver the world’s most exquisite white marbles, onyx, and limestones—tailored to elevate residences and spaces that demand poetic refinement.</p>
+        <div class="cta-group">
+          <a class="btn-primary" href="#catalog">Explore Collection</a>
+          <a class="btn-primary" href="#contact" style="background: transparent; border: 1px solid rgba(255,255,255,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);">Consultation</a>
+        </div>
+      </div>
+      <div class="hero-visual"></div>
+    </section>
+    <section id="catalog">
+      <div class="section-intro">
+        <h2>Curated White Stone Portfolio</h2>
+        <p>A meticulously curated display of rare white stones, each with unique veining narratives and artisanal finishes engineered for statement interiors.</p>
+      </div>
+      <div class="catalog-wrapper">
+        <div class="catalog-track" id="catalogTrack">
+          <article class="catalog-item">
+            <div class="placeholder">Marble – Statuario</div>
+            <h3>Statuario Supreme</h3>
+            <p>Hyper-refined Italian marble with dramatic charcoal veins for sculptural kitchens and grand foyers.</p>
+          </article>
+          <article class="catalog-item">
+            <div class="placeholder">Marble – Calacatta</div>
+            <h3>Calacatta Oro</h3>
+            <p>Warm undertones and gold-touched veining ideal for luxurious spa suites and gallery walls.</p>
+          </article>
+          <article class="catalog-item">
+            <div class="placeholder">Onyx – Bianca</div>
+            <h3>Bianco Onyx</h3>
+            <p>Translucent layers for backlit installations, illuminating spaces with ethereal luminosity.</p>
+          </article>
+          <article class="catalog-item">
+            <div class="placeholder">Limestone – Aurora</div>
+            <h3>Aurora Limestone</h3>
+            <p>Soft linear grain, perfect for monolithic bathrooms and serene wellness sanctuaries.</p>
+          </article>
+          <article class="catalog-item">
+            <div class="placeholder">Quartzite – Glacier</div>
+            <h3>Glacier Quartzite</h3>
+            <p>Unparalleled durability with a pearlescent sheen, effortless in kitchens and outdoor lounges.</p>
+          </article>
+          <article class="catalog-item">
+            <div class="placeholder">Marble – Arabescato</div>
+            <h3>Arabescato Fiorito</h3>
+            <p>Artful swirls and ribbons that transform statement fireplaces into sculptural centerpieces.</p>
+          </article>
+          <article class="catalog-item">
+            <div class="placeholder">Dolomite – Nuvola</div>
+            <h3>Nuvola Dolomite</h3>
+            <p>Cloud-soft surface with a satin finish, versatile for contemporary dining and gallery settings.</p>
+          </article>
+          <article class="catalog-item">
+            <div class="placeholder">Marble – Thassos</div>
+            <h3>Thassos Elite</h3>
+            <p>Pure crystalline white for luminous minimalism across floors, walls, and bespoke furnishings.</p>
+          </article>
+        </div>
+        <div class="catalog-controls">
+          <button class="catalog-arrow" data-direction="-1" aria-label="Previous stone">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M15 5l-7 7 7 7"></path>
+            </svg>
+          </button>
+          <button class="catalog-arrow" data-direction="1" aria-label="Next stone">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="indicators" id="catalogIndicators"></div>
+      </div>
+    </section>
+    <section id="advantages">
+      <div class="section-intro">
+        <h2>Craftsmanship Without Compromise</h2>
+        <p>Our atelier orchestrates extraction, finishing, and installation with heritage precision for visionary architects and interior artists worldwide.</p>
+      </div>
+      <div class="advantages-grid">
+        <article class="adv-card">
+          <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+            <path d="M12 24l8 8 16-16"></path>
+            <path d="M4 24a20 20 0 1 1 40 0 20 20 0 0 1-40 0z"></path>
+          </svg>
+          <h3>Ethically Sourced Quarries</h3>
+          <p>Traceable provenance and low-impact extraction preserve landscapes and honor artisanal communities.</p>
+        </article>
+        <article class="adv-card">
+          <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+            <path d="M8 40h32"></path>
+            <path d="M12 40V12l12-4 12 4v28"></path>
+            <path d="M20 28l4-4 4 4 4-4"></path>
+          </svg>
+          <h3>Tailored Fabrication</h3>
+          <p>Robotic precision married with hand-finished detailing to realize bespoke slabs, panels, and sculptural forms.</p>
+        </article>
+        <article class="adv-card">
+          <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+            <path d="M12 32h8l4-8 4 8h8L24 8z"></path>
+            <path d="M8 40h32"></path>
+          </svg>
+          <h3>Global Installation Teams</h3>
+          <p>Elite artisans deployed worldwide to orchestrate white-glove assembly for landmark residences and galleries.</p>
+        </article>
+        <article class="adv-card">
+          <svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+            <path d="M10 16h28"></path>
+            <path d="M12 16v18h24V16"></path>
+            <path d="M18 16V8h12v8"></path>
+            <path d="M20 24h8"></path>
+          </svg>
+          <h3>Heritage Quality Assurance</h3>
+          <p>Each slab passes multi-stage inspection for composition, compression, and luminous veining integrity.</p>
+        </article>
+      </div>
+    </section>
+    <section id="testimonials">
+      <div class="section-intro">
+        <h2>Trusted by Visionary Designers</h2>
+        <p>Architects and interior curators entrust Aria Bianco to translate narratives into tactile, luminous experiences.</p>
+      </div>
+      <div class="testimonials">
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="avatar">AL</div>
+              <div>
+                <strong>Amelia Laurent</strong><br>
+                <span style="color: var(--muted); font-size: 0.8rem;">Architect, Maison L</span>
+              </div>
+            </div>
+            <p>“Their Statuario slabs transformed our Paris penthouse into a luminous sanctuary. Craftsmanship and logistics were effortless, down to the final polishing.”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="avatar">DG</div>
+              <div>
+                <strong>Diego Grassi</strong><br>
+                <span style="color: var(--muted); font-size: 0.8rem;">Creative Director, Atelier Grassi</span>
+              </div>
+            </div>
+            <p>“Their mastery with backlit onyx installation for our Milan gallery is unparalleled—an ethereal glow that became the signature of the space.”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="avatar">SK</div>
+              <div>
+                <strong>Sofia Kim</strong><br>
+                <span style="color: var(--muted); font-size: 0.8rem;">Principal, Lumen Interiors</span>
+              </div>
+            </div>
+            <p>“Precision templating and in-situ finishing were immaculate. Their team orchestrated a seamless installation for our coastal estate project.”</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="section-intro" style="text-align: center; margin: 0 auto 3.4rem;">
+        <h2>Commission the Exceptional</h2>
+        <p>Share your project vision to orchestrate bespoke stone consultancy, sampling, and installation with our atelier.</p>
+      </div>
+      <form class="lead-form">
+        <div class="form-grid">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="your@email.com">
+          </div>
+          <div>
+            <label for="project">Project Type</label>
+            <select id="project" name="project">
+              <option selected disabled>Choose</option>
+              <option>Residential Estate</option>
+              <option>Hospitality Interior</option>
+              <option>Gallery / Retail</option>
+              <option>Custom Furniture</option>
+              <option>Other Vision</option>
+            </select>
+          </div>
+          <div>
+            <label for="timeline">Desired Timeline</label>
+            <input id="timeline" name="timeline" type="text" placeholder="e.g., Q3 2024">
+          </div>
+          <div>
+            <label for="message">Project Narrative</label>
+            <textarea id="message" name="message" placeholder="Describe the desired mood, scope, finishes, and location."></textarea>
+          </div>
+        </div>
+        <button class="submit-btn" type="button">
+          <span>Schedule Consultation</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="M13 6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    © 2024 Aria Bianco Atelier · Crafted in Carrara & Beyond
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    (() => {
+      const body = document.body;
+      const themeToggle = document.getElementById('themeToggle');
+      const toggleIcon = document.getElementById('toggleIcon');
+      const track = document.getElementById('catalogTrack');
+      const indicatorsContainer = document.getElementById('catalogIndicators');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = [...document.querySelectorAll('section')];
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const savedTheme = localStorage.getItem('aria-theme');
+      const currentTheme = savedTheme || 'dark';
+      if (currentTheme === 'light') body.classList.add('light');
+      const setIcon = (theme) => {
+        const path = theme === 'light'
+          ? 'M21 12a9 9 0 0 1-9 9 9 9 0 0 1-4.12-17.07A7.5 7.5 0 0 0 19.07 16.12 9.1 9.1 0 0 1 21 12z'
+          : 'M12 5.5a6.5 6.5 0 1 0 6.5 6.5A6.5 6.5 0 0 0 12 5.5z';
+        toggleIcon.setAttribute('d', path);
+      };
+      setIcon(body.classList.contains('light') ? 'light' : 'dark');
+      themeToggle.addEventListener('click', () => {
+        body.classList.toggle('light');
+        const theme = body.classList.contains('light') ? 'light' : 'dark';
+        localStorage.setItem('aria-theme', theme);
+        setIcon(theme);
+      });
+      const catalogItems = [...track.children];
+      const totalItems = catalogItems.length;
+      const indicators = [];
+      let cardWidth = 0;
+      let cardGap = 0;
+      let pointerId = null;
+      const recalcMetrics = () => {
+        if (!catalogItems[0]) return;
+        cardWidth = catalogItems[0].getBoundingClientRect().width;
+        const styles = getComputedStyle(track);
+        cardGap = parseFloat(styles.columnGap || styles.gap || '0');
+      };
+      recalcMetrics();
+      window.addEventListener('resize', () => {
+        recalcMetrics();
+        scrollToIndex(activeIndex);
+      });
+      catalogItems.forEach((_, idx) => {
+        const indicator = document.createElement('div');
+        indicator.className = 'indicator' + (idx === 0 ? ' active' : '');
+        indicatorsContainer.appendChild(indicator);
+        indicators.push(indicator);
+      });
+      let activeIndex = 0;
+      const updateActive = (index) => {
+        indicators.forEach((el, i) => {
+          el.classList.toggle('active', i === index);
+        });
+      };
+      const quickTo = gsap.quickTo(track, 'x', { duration: 0.9, ease: 'power3.out' });
+      const scrollToIndex = (index) => {
+        activeIndex = gsap.utils.clamp(0, totalItems - 1, index);
+        const offset = activeIndex * (cardWidth + cardGap);
+        quickTo(-offset);
+        updateActive(activeIndex);
+      };
+      document.querySelectorAll('.catalog-arrow').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dir = parseInt(btn.dataset.direction, 10);
+          scrollToIndex(activeIndex + dir);
+        });
+      });
+      let isDown = false;
+      let startX = 0;
+      let scrollX = 0;
+      track.addEventListener('pointerdown', (e) => {
+        isDown = true;
+        startX = e.clientX;
+        scrollX = gsap.getProperty(track, 'x');
+        pointerId = e.pointerId;
+        track.setPointerCapture(pointerId);
+      });
+      track.addEventListener('pointermove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const delta = e.clientX - startX;
+        quickTo(scrollX + delta);
+      });
+      const settleTrack = () => {
+        if (!isDown) return;
+        isDown = false;
+        const width = cardWidth + cardGap;
+        const currentX = Math.abs(gsap.getProperty(track, 'x'));
+        const index = Math.round(currentX / width);
+        scrollToIndex(index);
+        if (pointerId !== null) {
+          track.releasePointerCapture(pointerId);
+          pointerId = null;
+        }
+      };
+      track.addEventListener('pointerup', () => {
+        settleTrack();
+      });
+      track.addEventListener('pointerleave', () => {
+        settleTrack();
+      });
+      track.addEventListener('pointercancel', () => {
+        settleTrack();
+      });
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.getAttribute('id');
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href').replace('#', '') === id);
+            });
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.2 });
+      sections.forEach((section) => observer.observe(section));
+      navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const id = link.getAttribute('href').substring(1);
+          const target = document.getElementById(id);
+          if (!target) return;
+          const offsetTop = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+        });
+      });
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero h1', { y: 60, opacity: 0, duration: 1.2, ease: 'power3.out' });
+      gsap.from('.hero p', { y: 30, opacity: 0, delay: 0.2, duration: 1, ease: 'power3.out' });
+      gsap.from('.cta-group', { y: 40, opacity: 0, delay: 0.4, duration: 1, ease: 'power3.out' });
+      gsap.to('.hero-texture', {
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          scrub: true
+        },
+        opacity: 0.5
+      });
+      gsap.to('.parallax-float', {
+        yPercent: -30,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+      gsap.utils.toArray('.catalog-item').forEach((card, i) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%'
+          },
+          y: 80,
+          opacity: 0,
+          duration: 1,
+          ease: 'power3.out',
+          delay: i * 0.02
+        });
+      });
+      gsap.utils.toArray('.adv-card').forEach((card, i) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%'
+          },
+          y: 60,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          delay: i * 0.08
+        });
+      });
+      gsap.utils.toArray('.testimonial-card').forEach((card, i) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 80%'
+          },
+          y: 50,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power2.out',
+          delay: i * 0.06
+        });
+      });
+      gsap.from('.lead-form', {
+        scrollTrigger: {
+          trigger: '.lead-form',
+          start: 'top 85%'
+        },
+        y: 70,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+    })();
+  </script>
+</body>
+</html>
